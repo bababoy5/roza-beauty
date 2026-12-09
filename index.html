@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#454a2c">
+<meta name="format-detection" content="telephone=no">
+<title>ROZA BEAUTY — доглядова косметика та естетична косметологія, Одеса</title>
+<meta name="description" content="ROZA BEAUTY — професійна доглядова косметика, підібрана лікарями-косметологами. Каталог, доставка по Україні.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#ffffff;
+  --cream:#faf8f2;
+  --sand:#f1eee3;
+  --olive:#6b7049;
+  --olive-deep:#454a2c;
+  --olive-soft:#a3a784;
+  --olive-mist:#e4e6d6;
+  --gold:#b8964f;
+  --gold-light:#d9c08a;
+  --gold-pale:#f0e6cd;
+  --ink:#2c2e22;
+  --muted:#7b7d6d;
+  --line:#e6e3d6;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Manrope',system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--sans);color:var(--ink);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased}
+body{overflow-x:clip}
+body.lock{overflow:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.eyebrow{font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:600}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(34px,4.6vw,56px)}
+h2 em,h1 em{font-style:italic;color:var(--olive)}
+section{padding:clamp(64px,9vw,120px) 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 32px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;transition:.3s var(--ease)}
+.btn-olive{background:var(--olive-deep);color:#fff}
+.btn-olive:hover{background:var(--olive);transform:translateY(-2px)}
+.btn-line{border:1px solid var(--gold);color:var(--olive-deep)}
+.btn-line:hover{background:var(--gold);color:#fff}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:#a48341}
+.btn[disabled]{opacity:.45;pointer-events:none}
+
+/* top bar */
+.topbar{background:var(--olive-deep);color:var(--gold-pale);font-size:12px;letter-spacing:.16em;text-transform:uppercase;text-align:center;padding:9px 16px}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+.logo{font-family:var(--serif);font-size:26px;letter-spacing:.26em;font-weight:500;white-space:nowrap}
+.logo span{color:var(--gold)}
+.menu{display:flex;gap:36px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+.menu a{position:relative;padding:6px 0}
+.menu a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--gold);transition:width .3s var(--ease)}
+.menu a:hover::after{width:100%}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;position:relative;transition:.25s}
+.icon-btn:hover{background:var(--olive-mist)}
+.icon-btn svg{width:21px;height:21px;stroke:var(--ink);fill:none;stroke-width:1.4}
+.badge{position:absolute;top:4px;right:2px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--gold);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;transform:scale(0);transition:transform .3s var(--ease)}
+.badge.on{transform:scale(1)}
+.burger{display:none}
+
+/* hero */
+.hero{padding:0;background:linear-gradient(180deg,var(--cream),var(--white))}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:48px;min-height:min(760px,calc(100vh - 110px));padding-block:56px}
+.hero h1{font-size:clamp(46px,7vw,96px);margin:22px 0 26px}
+.hero p{max-width:480px;color:var(--muted);font-size:17px;font-weight:300}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+.hero-facts{display:flex;gap:44px;margin-top:56px;padding-top:30px;border-top:1px solid var(--line)}
+.hero-facts b{display:block;font-family:var(--serif);font-size:38px;font-weight:500;color:var(--olive-deep);line-height:1}
+.hero-facts span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.hero-art{position:relative;aspect-ratio:4/5;max-height:640px;justify-self:center;width:100%}
+.hero-art svg{width:100%;height:100%}
+.float{animation:float 7s ease-in-out infinite}
+.float.d2{animation-delay:-3s}
+@keyframes float{50%{transform:translateY(-12px)}}
+
+/* marquee */
+.marquee{background:var(--olive);color:var(--gold-pale);overflow:hidden;padding:18px 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:slide 38s linear infinite;font-family:var(--serif);font-size:22px;font-style:italic;letter-spacing:.04em}
+.marquee i{font-style:normal;color:var(--gold-light);margin:0 28px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* benefits */
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.benefit{background:#fff;padding:38px 30px}
+.benefit svg{width:34px;height:34px;stroke:var(--gold);fill:none;stroke-width:1.2;margin-bottom:20px}
+.benefit h3{font-size:24px;margin-bottom:8px}
+.benefit p{font-size:14px;color:var(--muted)}
+
+/* catalog */
+.catalog{background:var(--cream)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:44px}
+.sec-head p{max-width:420px;color:var(--muted);font-size:15px}
+.sec-head h2{margin-top:14px}
+.tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:34px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:500;transition:.25s}
+.chip:hover{border-color:var(--olive-soft)}
+.chip.on{background:var(--olive-deep);border-color:var(--olive-deep);color:#fff}
+.tools-right{display:flex;gap:10px;flex-wrap:wrap}
+.field{height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;outline:none;transition:.25s}
+.field:focus{border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;border:1px solid transparent;transition:.35s var(--ease)}
+.card:hover{border-color:var(--gold-light);transform:translateY(-6px);box-shadow:0 24px 50px -28px rgba(69,74,44,.45)}
+.card-art{position:relative;aspect-ratio:1/1.08;display:grid;place-items:center}
+.card-art svg{width:62%;height:78%;transition:transform .5s var(--ease)}
+.card:hover .card-art svg{transform:scale(1.06) rotate(-2deg)}
+.tag{position:absolute;top:16px;left:16px;padding:5px 12px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:#fff;color:var(--olive-deep)}
+.tag.gold{background:var(--gold);color:#fff}
+.card-body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.card-cat{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.card h3{font-size:23px;margin:6px 0 6px}
+.card-desc{font-size:13.5px;color:var(--muted);flex:1}
+.card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:18px;gap:10px}
+.price{font-size:19px;font-weight:600}
+.price small{font-size:12px;color:var(--muted);font-weight:400;margin-left:6px}
+.add{height:42px;padding:0 18px;border-radius:999px;background:var(--olive-mist);color:var(--olive-deep);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;transition:.25s}
+.add:hover{background:var(--olive-deep);color:#fff}
+.add.done{background:var(--gold);color:#fff}
+.empty{grid-column:1/-1;text-align:center;padding:70px 0;color:var(--muted);font-family:var(--serif);font-size:26px}
+
+/* services */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.service{padding:38px 32px;border-radius:22px;border:1px solid var(--line);transition:.35s var(--ease);position:relative;overflow:hidden}
+.service:hover{background:var(--olive-deep);color:#fff;border-color:var(--olive-deep)}
+.service .num{font-family:var(--serif);font-size:18px;color:var(--gold);font-style:italic}
+.service h3{font-size:29px;margin:44px 0 10px}
+.service p{font-size:14px;color:var(--muted);transition:.35s}
+.service:hover p{color:var(--olive-mist)}
+
+/* about */
+.about{background:var(--olive-deep);color:#fff}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.about h2 em{color:var(--gold-light)}
+.about p{color:#d5d7c5;font-weight:300;margin-top:22px;font-size:16.5px}
+.about ul{list-style:none;margin-top:30px;display:grid;gap:14px}
+.about li{display:flex;gap:14px;align-items:flex-start;font-size:15px}
+.about li::before{content:"";flex:none;width:8px;height:8px;margin-top:9px;border:1px solid var(--gold-light);transform:rotate(45deg)}
+.about-art{aspect-ratio:1;border-radius:50% 50% 24px 24px;background:linear-gradient(160deg,#575c38,#3a3f25);display:grid;place-items:center;border:1px solid rgba(217,192,138,.35)}
+.about-art svg{width:70%}
+
+/* contacts */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.contact-card{background:var(--cream);border-radius:24px;padding:44px}
+.contact-card dl{display:grid;gap:22px;margin-top:30px}
+.contact-card dt{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.contact-card dd{font-family:var(--serif);font-size:25px}
+.form{display:grid;gap:14px}
+.form label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:grid;gap:7px}
+.form input,.form textarea,.form select{border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px;outline:none;background:#fff;text-transform:none;letter-spacing:0;color:var(--ink);width:100%}
+.form input:focus,.form textarea:focus,.form select:focus{border-color:var(--gold)}
+.form textarea{resize:vertical;min-height:90px}
+
+footer{background:var(--ink);color:#b9bba9;padding:56px 0 30px;font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+footer .logo{color:#fff}
+.foot nav{display:flex;gap:26px;flex-wrap:wrap}
+.foot a:hover{color:var(--gold-light)}
+.copy{margin-top:40px;padding-top:22px;border-top:1px solid #44463a;font-size:12.5px;color:#84867a}
+
+/* cart drawer */
+.overlay{position:fixed;inset:0;background:rgba(44,46,34,.5);opacity:0;visibility:hidden;transition:.35s;z-index:90}
+.overlay.on{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:0;height:100vh;height:100dvh;width:min(460px,100%);background:#fff;z-index:100;transform:translateX(100%);transition:transform .45s var(--ease);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:24px 28px;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-size:30px}
+.drawer-body{flex:1;overflow:auto;padding:8px 28px}
+.item{display:grid;grid-template-columns:76px 1fr auto;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:center}
+.item-art{width:76px;height:88px;border-radius:14px;display:grid;place-items:center}
+.item-art svg{width:60%;height:76%}
+.item h4{font-family:var(--serif);font-size:20px;font-weight:500;line-height:1.15}
+.item small{color:var(--muted);font-size:12.5px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;margin-top:8px}
+.qty button{width:30px;height:30px;font-size:16px}
+.qty span{min-width:22px;text-align:center;font-size:14px;font-weight:600}
+.item-right{text-align:right}
+.item-right b{font-size:15px;white-space:nowrap}
+.remove{display:block;margin:8px 0 0 auto;font-size:12px;color:var(--muted);text-decoration:underline}
+.remove:hover{color:#a3482f}
+.cart-empty{text-align:center;padding:80px 10px;color:var(--muted)}
+.cart-empty svg{width:60px;height:60px;stroke:var(--olive-soft);fill:none;stroke-width:1;margin:0 auto 18px}
+.cart-empty p{font-family:var(--serif);font-size:26px;color:var(--ink);margin-bottom:6px}
+.drawer-foot{padding:22px 28px 26px;border-top:1px solid var(--line);background:var(--cream)}
+.row{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:8px}
+.row.total{font-size:15px;color:var(--ink);font-weight:600;margin:14px 0 18px;align-items:baseline}
+.row.total b{font-family:var(--serif);font-size:32px;font-weight:500}
+.ship-bar{height:4px;border-radius:4px;background:var(--line);margin:4px 0 14px;overflow:hidden}
+.ship-bar i{display:block;height:100%;background:var(--gold);transition:width .4s var(--ease)}
+.drawer-foot .btn{width:100%}
+.back{font-size:13px;color:var(--muted);text-decoration:underline;margin-bottom:14px}
+.success{text-align:center;padding:60px 10px}
+.success .ok{width:76px;height:76px;border-radius:50%;background:var(--olive-mist);display:grid;place-items:center;margin:0 auto 22px}
+.success .ok svg{width:32px;stroke:var(--olive-deep);fill:none;stroke-width:1.6}
+.success h4{font-family:var(--serif);font-size:32px;font-weight:500;margin-bottom:10px}
+.success p{color:var(--muted);font-size:14.5px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:var(--olive-deep);color:#fff;padding:14px 26px;border-radius:999px;font-size:14px;opacity:0;transition:.35s var(--ease);z-index:80;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(26px);transition:.8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}.benefits{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){
+  .menu{position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:8px 24px 20px;border-bottom:1px solid var(--line);box-shadow:0 24px 40px -24px rgba(44,46,34,.3);opacity:0;visibility:hidden;transform:translateY(-12px);transition:.3s var(--ease)}
+  .menu.on{opacity:1;visibility:visible;transform:none}
+  .menu a{padding:15px 0;border-bottom:1px solid var(--line)}
+  .burger{display:grid}
+  .hero-grid{grid-template-columns:1fr;min-height:0;padding-block:44px}
+  .hero-art{max-height:380px}
+  .hero-facts{margin-top:40px}
+  .field,.form input,.form textarea,.form select{font-size:16px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-24px;padding-inline:24px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none}
+  .tools{flex-direction:column;flex-wrap:nowrap;align-items:stretch}
+  .tools>*{min-width:0;max-width:none}
+  .tools-right{display:grid;grid-template-columns:1fr auto}
+  .tools-right .field{min-width:0;width:100%}
+  .toast{white-space:normal;text-align:center;width:max-content;max-width:calc(100% - 32px);border-radius:20px}
+  .card:hover{transform:none}
+  .grid,.services-grid{grid-template-columns:repeat(2,1fr)}
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+  .about-art{max-width:340px;margin:auto;width:100%}
+}
+@media (max-width:540px){
+  .wrap{width:calc(100% - 32px)}
+  .logo{font-size:19px;letter-spacing:.18em}
+  .nav{gap:8px}
+  .nav-actions{gap:0;margin-right:-8px}
+  .icon-btn{width:42px;height:42px}
+  .grid{grid-template-columns:1fr 1fr;gap:12px}
+  .services-grid,.benefits{grid-template-columns:1fr}
+  .card-body{padding:14px}
+  .card h3{font-size:19px}
+  .card-desc{display:none}
+  .card-foot{flex-direction:column;align-items:stretch}
+  .add{width:100%}
+  .hero-facts{gap:18px;justify-content:space-between}
+  .hero-facts b{font-size:30px}
+  .hero-facts span{font-size:10.5px;letter-spacing:.06em}
+  .hero-cta .btn{flex:1 1 100%}
+  .chips{margin-inline:-16px;padding-inline:16px}
+  .topbar{font-size:10.5px;letter-spacing:.1em}
+  .drawer-head,.drawer-body{padding-inline:20px}
+  .drawer-foot{padding:18px 20px calc(20px + env(safe-area-inset-bottom))}
+  .item{grid-template-columns:64px 1fr auto;gap:12px}
+  .item-art{width:64px;height:76px}
+  .contact-card{padding:28px}
+  .tools-right{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar">Безкоштовна доставка Новою Поштою від 2 500 ₴</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">ROZA <span>BEAUTY</span></a>
+    <nav class="menu" id="menu">
+      <a href="#catalog">Каталог</a>
+      <a href="#services">Послуги</a>
+      <a href="#about">Про нас</a>
+      <a href="#contacts">Контакти</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="icon-btn" href="https://www.instagram.com/roza.beauty.med" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>
+      </a>
+      <button class="icon-btn" id="cartBtn" aria-label="Відкрити кошик">
+        <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.5a1.5 1.5 0 0 1-1.5 1.5H7.700a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M9 8V6.500a3 3 0 0 1 6 0V8"/></svg>
+        <span class="badge" id="badge">0</span>
+      </button>
+      <button class="icon-btn burger" id="burger" aria-label="Меню">
+        <svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Естетична косметологія · Одеса</span>
+      <h1>Догляд, який <em>обирають</em> лікарі</h1>
+      <p>Професійна доглядова косметика, яку наші косметологи з вищою медичною освітою використовують у кабінеті та радять для дому. Нічого зайвого — лише те, що працює.</p>
+      <div class="hero-cta">
+        <a href="#catalog" class="btn btn-olive">До каталогу</a>
+        <a href="#contacts" class="btn btn-line">Консультація</a>
+      </div>
+      <div class="hero-facts">
+        <div><b>100%</b><span>оригінальна продукція</span></div>
+        <div><b>1–3</b><span>дні доставка</span></div>
+        <div><b>0 ₴</b><span>підбір догляду</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 480 600">
+        <defs>
+          <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4e6d6"/><stop offset="1" stop-color="#c9cdb0"/></linearGradient>
+          <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6d3a3"/><stop offset=".5" stop-color="#b8964f"/><stop offset="1" stop-color="#d9c08a"/></linearGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#f6f3e8"/><stop offset="1" stop-color="#e6e2d0"/></linearGradient>
+        </defs>
+        <path d="M60 600V240a180 180 0 0 1 360 0v360z" fill="url(#hg)"/>
+        <path d="M84 600V244a156 156 0 0 1 312 0v356" fill="none" stroke="#b8964f" stroke-width="1" opacity=".7"/>
+        <circle cx="388" cy="92" r="46" fill="url(#gold)" opacity=".9"/>
+        <g stroke="#6b7049" stroke-width="1.6" fill="none" stroke-linecap="round">
+          <path d="M96 470C120 360 150 280 214 190"/>
+          <g fill="#8c9166" stroke="none">
+            <path d="M118 400c-34-6-52-26-56-56 30 4 50 22 56 56z"/><path d="M136 344c-32-12-46-34-44-64 28 10 44 32 44 64z"/>
+            <path d="M160 292c-28-18-36-42-28-70 24 16 34 40 28 70z"/><path d="M190 240c-22-22-24-48-10-72 18 20 22 46 10 72z"/>
+            <path d="M126 412c20-28 46-38 74-30-16 26-42 36-74 30z"/><path d="M146 356c22-24 48-30 74-18-18 22-44 28-74 18z"/><path d="M172 302c24-20 50-22 74-6-20 18-46 20-74 6z"/>
+          </g>
+        </g>
+        <g class="float">
+          <rect x="196" y="322" width="112" height="238" rx="16" fill="url(#glass)" stroke="#d9c08a"/>
+          <rect x="224" y="270" width="56" height="54" rx="6" fill="url(#gold)"/>
+          <rect x="238" y="244" width="28" height="28" rx="4" fill="#454a2c"/>
+          <text x="252" y="430" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="19" letter-spacing="4" fill="#454a2c">ROZA</text>
+          <text x="252" y="450" text-anchor="middle" font-family="Manrope,sans-serif" font-size="7" letter-spacing="3.500" fill="#b8964f">BEAUTY</text>
+          <path d="M226 466h52" stroke="#d9c08a"/>
+        </g>
+        <g class="float d2">
+          <rect x="322" y="456" width="104" height="104" rx="14" fill="#6b7049"/>
+          <rect x="316" y="430" width="116" height="34" rx="8" fill="url(#gold)"/>
+          <text x="374" y="516" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="14" letter-spacing="3" fill="#f0e6cd">ROZA</text>
+        </g>
+        <ellipse cx="290" cy="566" rx="170" ry="9" fill="#454a2c" opacity=".12"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div id="marquee"></div></div>
+
+<section>
+  <div class="wrap benefits reveal">
+    <div class="benefit"><svg viewBox="0 0 32 32"><path d="M16 4l9 4v7c0 6-4 10-9 13-5-3-9-7-9-13V8z"/><path d="M12 16l3 3 5-6"/></svg><h3>Лише оригінал</h3><p>Працюємо з офіційними дистриб'юторами професійних брендів.</p></div>
+    <div class="benefit"><svg viewBox="0 0 32 32"><circle cx="16" cy="11" r="5"/><path d="M6 28c1-6 5-9 10-9s9 3 10 9"/></svg><h3>Підбір лікарем</h3><p>Косметолог допоможе скласти догляд під ваш тип шкіри.</p></div>
+    <div class="benefit"><svg viewBox="0 0 32 32"><path d="M3 9h16v13H3zM19 13h6l4 4v5h-10z"/><circle cx="9" cy="23" r="2.500"/><circle cx="23" cy="23" r="2.500"/></svg><h3>Швидка доставка</h3><p>Відправляємо Новою Поштою по всій Україні в день замовлення.</p></div>
+    <div class="benefit"><svg viewBox="0 0 32 32"><path d="M16 27C8 21 4 17 4 12a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 5-4 9-12 15z"/></svg><h3>Турбота після</h3><p>Залишаємось на зв'язку та коригуємо догляд за потреби.</p></div>
+  </div>
+</section>
+
+<section class="catalog" id="catalog">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Каталог</span><h2>Доглядова <em>косметика</em></h2></div>
+      <p>Очищення, зволоження, захист і відновлення — зберіть свій ритуал догляду з перевірених засобів.</p>
+    </div>
+    <div class="tools">
+      <div class="chips" id="chips"></div>
+      <div class="tools-right">
+        <input class="field" id="search" type="search" placeholder="Пошук засобу…" aria-label="Пошук">
+        <select class="field" id="sort" aria-label="Сортування">
+          <option value="pop">За популярністю</option>
+          <option value="asc">Спочатку дешевші</option>
+          <option value="desc">Спочатку дорожчі</option>
+          <option value="name">За назвою</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Послуги салону</span><h2>Більше, ніж <em>догляд</em></h2></div>
+      <p>Домашній догляд працює найкраще разом із професійними процедурами. Запишіться на консультацію — підберемо програму.</p>
+    </div>
+    <div class="services-grid" id="servicesGrid"></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-art reveal" aria-hidden="true">
+      <svg viewBox="0 0 200 200" fill="none" stroke="#d9c08a" stroke-width="1.100" stroke-linecap="round">
+        <path d="M100 176c0-40 0-70 0-104"/>
+        <g fill="#d9c08a" fill-opacity=".14">
+          <path d="M100 72c-18-8-24-26-16-44 16 8 22 26 16 44z"/><path d="M100 72c18-8 24-26 16-44-16 8-22 26-16 44z"/>
+          <path d="M100 76c-26 2-42-12-46-32 22-2 40 10 46 32z"/><path d="M100 76c26 2 42-12 46-32-22-2-40 10-46 32z"/>
+          <circle cx="100" cy="58" r="13"/>
+        </g>
+        <path d="M100 124c-20-2-32-14-36-32 20 2 32 14 36 32zM100 150c20-2 32-14 36-32-20 2-32 14-36 32z"/>
+      </svg>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Про нас</span>
+      <h2 style="margin-top:14px">Краса з <em>медичним</em> підходом</h2>
+      <p>ROZA BEAUTY — простір естетичної косметології в Одесі. Ми поєднуємо апаратні методики, ін'єкційні процедури та грамотний домашній догляд, щоб результат був помітним і тривалим.</p>
+      <ul>
+        <li>Лікарі з вищою медичною освітою</li>
+        <li>Сучасне обладнання: Ultraformer, IPL, HydraFacial, EndyMed</li>
+        <li>Дерматологія, трихологія та масаж в одному місці</li>
+        <li>Індивідуальний план догляду для кожного гостя</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contacts">
+  <div class="wrap contact-grid">
+    <div class="contact-card reveal">
+      <span class="eyebrow">Контакти</span>
+      <h2 style="margin-top:14px">Чекаємо <em>на вас</em></h2>
+      <dl>
+        <div><dt>Місто</dt><dd>Одеса</dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/roza.beauty.med" target="_blank" rel="noopener">@roza.beauty.med</a></dd></div>
+        <div><dt>Графік</dt><dd>Щодня · 09:00 – 20:00</dd></div>
+      </dl>
+    </div>
+    <form class="form reveal" id="consultForm">
+      <h3 style="font-size:34px;margin-bottom:6px">Безкоштовний підбір догляду</h3>
+      <p style="color:var(--muted);font-size:14.5px;margin-bottom:8px">Залиште контакти — косметолог зв'яжеться з вами та порадить засоби.</p>
+      <label>Ім'я<input name="name" required autocomplete="name"></label>
+      <label>Телефон<input name="phone" type="tel" required placeholder="+380" autocomplete="tel"></label>
+      <label>Що вас турбує?<textarea name="msg" placeholder="Наприклад: сухість, пігментація, висипання…"></textarea></label>
+      <button class="btn btn-olive" type="submit">Надіслати заявку</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><div class="logo">ROZA <span>BEAUTY</span></div><p style="margin-top:12px;max-width:300px">Естетична косметологія та професійна доглядова косметика. Одеса.</p></div>
+      <nav><a href="#catalog">Каталог</a><a href="#services">Послуги</a><a href="#about">Про нас</a><a href="#contacts">Контакти</a><a href="https://www.instagram.com/roza.beauty.med" target="_blank" rel="noopener">Instagram</a></nav>
+    </div>
+    <div class="copy">© <span id="year"></span> ROZA BEAUTY. Усі права захищено.</div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Кошик" aria-hidden="true">
+  <div class="drawer-head">
+    <h3 id="drawerTitle">Кошик</h3>
+    <button class="icon-btn" id="closeCart" aria-label="Закрити"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const FREE_SHIP = 2500;
+const CATS = ['Усі','Очищення','Тонізація','Сироватки','Креми','Захист SPF','Маски','Тіло'];
+const PRODUCTS = [
+  {id:1, name:'Ніжний гель для вмивання', cat:'Очищення', vol:'200 мл', price:690, shape:'pump', tone:0, tag:'Хіт', desc:'М\'яко очищує, не пересушує. Для щоденного використання.'},
+  {id:2, name:'Гідрофільна олія', cat:'Очищення', vol:'150 мл', price:780, shape:'bottle', tone:2, desc:'Розчиняє макіяж і SPF, залишає шкіру м\'якою.'},
+  {id:3, name:'Ензимна пудра', cat:'Очищення', vol:'60 г', price:840, shape:'jar', tone:1, desc:'Делікатна ексфоліація для рівного тону та сяйва.'},
+  {id:4, name:'Зволожувальний тонік', cat:'Тонізація', vol:'200 мл', price:620, shape:'bottle', tone:0, desc:'Відновлює pH і готує шкіру до наступних етапів.'},
+  {id:5, name:'Пади з кислотами', cat:'Тонізація', vol:'60 шт', price:890, shape:'jar', tone:3, tag:'Новинка', desc:'AHA/BHA-догляд: звужує пори та вирівнює рельєф.'},
+  {id:6, name:'Сироватка з вітаміном C', cat:'Сироватки', vol:'30 мл', price:1450, shape:'dropper', tone:2, tag:'Хіт', desc:'Антиоксидантний захист і рівний, сяючий тон.'},
+  {id:7, name:'Сироватка з гіалуроновою кислотою', cat:'Сироватки', vol:'30 мл', price:1180, shape:'dropper', tone:0, desc:'Глибоке зволоження та пружність на весь день.'},
+  {id:8, name:'Сироватка з ретинолом', cat:'Сироватки', vol:'30 мл', price:1690, shape:'dropper', tone:3, desc:'Нічне оновлення: зморшки, текстура, пігментація.'},
+  {id:9, name:'Денний крем-комфорт', cat:'Креми', vol:'50 мл', price:1240, shape:'jar', tone:0, desc:'Легка текстура, зволоження й захист бар\'єру шкіри.'},
+  {id:10, name:'Нічний відновлювальний крем', cat:'Креми', vol:'50 мл', price:1390, shape:'jar', tone:3, tag:'Вибір лікаря', desc:'Пептиди та кераміди для інтенсивного відновлення.'},
+  {id:11, name:'Крем для шкіри навколо очей', cat:'Креми', vol:'15 мл', price:980, shape:'tube', tone:1, desc:'Зменшує набряки та темні кола, розгладжує.'},
+  {id:12, name:'Сонцезахисний флюїд SPF 50', cat:'Захист SPF', vol:'50 мл', price:950, shape:'tube', tone:2, tag:'Хіт', desc:'Невагомий захист без білих слідів. Щодня, цілий рік.'},
+  {id:13, name:'Тонуючий крем SPF 30', cat:'Захист SPF', vol:'40 мл', price:1090, shape:'tube', tone:0, desc:'Вирівнює тон і захищає від фотостаріння.'},
+  {id:14, name:'Альгінатна маска-ліфтинг', cat:'Маски', vol:'200 г', price:720, shape:'jar', tone:1, desc:'Салонний ефект удома: підтягує та освіжає.'},
+  {id:15, name:'Нічна маска-сяйво', cat:'Маски', vol:'75 мл', price:860, shape:'tube', tone:3, desc:'Працює, поки ви спите. Вранці — відпочила шкіра.'},
+  {id:16, name:'Крем для рук із шавлією', cat:'Тіло', vol:'75 мл', price:420, shape:'tube', tone:0, tag:'Новинка', desc:'Живить, швидко вбирається, ніжний трав\'яний аромат.'},
+  {id:17, name:'Олія для тіла «Золото»', cat:'Тіло', vol:'100 мл', price:890, shape:'bottle', tone:2, desc:'Суха олія з делікатним мерехтінням і зволоженням.'},
+  {id:18, name:'Масажний бальзам', cat:'Тіло', vol:'250 мл', price:760, shape:'pump', tone:1, desc:'Пружність і тонус шкіри. Ідеально після масажу.'},
+];
+const SERVICES = [
+  ['Апаратна косметологія','SMAS-ліфтинг Ultraformer, IPL-терапія, HydraFacial, RF-ліфтинг EndyMed.'],
+  ['Ін\'єкційні методики','Біоревіталізація, мезотерапія, контурна пластика та ботулінотерапія.'],
+  ['Доглядові процедури','Чистки, пілінги, професійні догляди та мікронідлінг Dr. Pen.'],
+  ['Масаж','Масаж обличчя й тіла для тонусу, дренажу та розслаблення.'],
+  ['Дерматологія','Діагностика стану шкіри та видалення новоутворень.'],
+  ['Трихологія','Консультації та лікування шкіри голови й волосся.'],
+];
+const TONES = [
+  {bg:'#e9ebdd', body:'#f8f6ee', cap:'#6b7049', ink:'#454a2c'},
+  {bg:'#f3ecd9', body:'#ffffff', cap:'#b8964f', ink:'#6b7049'},
+  {bg:'#f1eee3', body:'#d9c08a', cap:'#454a2c', ink:'#454a2c'},
+  {bg:'#dfe2cf', body:'#6b7049', cap:'#b8964f', ink:'#f0e6cd'},
+];
+
+function art(shape, tone){
+  const t = TONES[tone], label = `<text x="60" y="LY" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="11" letter-spacing="2.500" fill="${t.ink}">ROZA</text><path d="M46 LZh28" stroke="${t.ink}" stroke-width=".6" opacity=".6"/>`;
+  const L = y => label.replace('LY', y).replace('LZ', y + 7);
+  const shapes = {
+    bottle:`<rect x="48" y="8" width="24" height="26" rx="3" fill="${t.cap}"/><path d="M36 50c0-9 8-14 14-16h20c6 2 14 7 14 16v82a8 8 0 0 1-8 8H44a8 8 0 0 1-8-8z" fill="${t.body}" stroke="${t.cap}" stroke-width=".8"/>${L(94)}`,
+    pump:`<path d="M58 30V14h-18v-6h26a4 4 0 0 1 4 4v18" fill="${t.cap}"/><rect x="50" y="30" width="20" height="14" rx="2" fill="${t.cap}"/><rect x="34" y="44" width="52" height="96" rx="9" fill="${t.body}" stroke="${t.cap}" stroke-width=".8"/>${L(96)}`,
+    dropper:`<path d="M52 10a8 8 0 0 1 16 0v18H52z" fill="${t.ink === '#f0e6cd' ? '#454a2c' : t.ink}"/><rect x="48" y="28" width="24" height="16" rx="2" fill="${t.cap}"/><path d="M38 62c0-9 6-15 12-18h20c6 3 12 9 12 18v70a8 8 0 0 1-8 8H46a8 8 0 0 1-8-8z" fill="${t.body}" stroke="${t.cap}" stroke-width=".8"/>${L(100)}`,
+    jar:`<rect x="20" y="50" width="80" height="26" rx="6" fill="${t.cap}"/><path d="M24 76h72v52a12 12 0 0 1-12 12H36a12 12 0 0 1-12-12z" fill="${t.body}" stroke="${t.cap}" stroke-width=".8"/>${L(110)}`,
+    tube:`<path d="M34 12h52l-6 104H40z" fill="${t.body}" stroke="${t.cap}" stroke-width=".8"/><rect x="42" y="116" width="36" height="24" rx="4" fill="${t.cap}"/><path d="M34 12h52" stroke="${t.cap}" stroke-width="3"/>${L(66)}`,
+  };
+  return `<svg viewBox="0 0 120 148" aria-hidden="true">${shapes[shape]}</svg>`;
+}
+
+const $ = s => document.querySelector(s);
+const fmt = n => n.toLocaleString('uk-UA').replace(/,/g,' ') + ' ₴';
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let state = {cat:'Усі', q:'', sort:'pop', view:'cart'};
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem('roza_cart') || '{}'); } catch(e){}
+const save = () => { try { localStorage.setItem('roza_cart', JSON.stringify(cart)); } catch(e){} };
+
+/* catalog */
+$('#chips').innerHTML = CATS.map(c => `<button class="chip${c==='Усі'?' on':''}" data-cat="${c}">${c}</button>`).join('');
+$('#chips').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if(!b) return;
+  state.cat = b.dataset.cat;
+  document.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b));
+  renderGrid();
+});
+$('#search').addEventListener('input', e => { state.q = e.target.value.trim().toLowerCase(); renderGrid(); });
+$('#sort').addEventListener('change', e => { state.sort = e.target.value; renderGrid(); });
+
+function renderGrid(){
+  let list = PRODUCTS.filter(p => (state.cat==='Усі' || p.cat===state.cat) && (!state.q || (p.name+' '+p.desc+' '+p.cat).toLowerCase().includes(state.q)));
+  if(state.sort==='asc') list.sort((a,b)=>a.price-b.price);
+  if(state.sort==='desc') list.sort((a,b)=>b.price-a.price);
+  if(state.sort==='name') list.sort((a,b)=>a.name.localeCompare(b.name,'uk'));
+  $('#grid').innerHTML = list.length ? list.map(p => `
+    <article class="card">
+      <div class="card-art" style="background:${TONES[p.tone].bg}">
+        ${p.tag ? `<span class="tag${p.tag==='Хіт'?' gold':''}">${p.tag}</span>` : ''}
+        ${art(p.shape,p.tone)}
+      </div>
+      <div class="card-body">
+        <span class="card-cat">${p.cat}</span>
+        <h3>${p.name}</h3>
+        <p class="card-desc">${p.desc}</p>
+        <div class="card-foot">
+          <span class="price">${fmt(p.price)}<small>${p.vol}</small></span>
+          <button class="add" data-add="${p.id}">У кошик</button>
+        </div>
+      </div>
+    </article>`).join('') : '<p class="empty">Нічого не знайдено. Спробуйте інший запит.</p>';
+}
+$('#grid').addEventListener('click', e => {
+  const b = e.target.closest('[data-add]'); if(!b) return;
+  const id = +b.dataset.add;
+  cart[id] = (cart[id]||0) + 1; save(); renderCart();
+  b.textContent = 'Додано ✓'; b.classList.add('done');
+  setTimeout(()=>{ b.textContent='У кошик'; b.classList.remove('done'); }, 1200);
+  toast('Додано до кошика: ' + PRODUCTS.find(p=>p.id===id).name);
+});
+
+/* cart */
+const items = () => Object.entries(cart).map(([id,q]) => ({p:PRODUCTS.find(x=>x.id===+id), q})).filter(x=>x.p);
+const total = () => items().reduce((s,x)=>s+x.p.price*x.q,0);
+
+function renderCart(){
+  const list = items(), count = list.reduce((s,x)=>s+x.q,0), sum = total();
+  const badge = $('#badge'); badge.textContent = count; badge.classList.toggle('on', count>0);
+  const body = $('#drawerBody'), foot = $('#drawerFoot');
+  if(state.view==='done'){
+    $('#drawerTitle').textContent = 'Дякуємо!';
+    body.innerHTML = `<div class="success"><div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></div><h4>Замовлення прийнято</h4><p>Ми зв'яжемося з вами найближчим часом, щоб підтвердити деталі та доставку.</p></div>`;
+    foot.innerHTML = `<button class="btn btn-olive" data-act="close">Продовжити покупки</button>`;
+    return;
+  }
+  if(!list.length){
+    state.view='cart';
+    $('#drawerTitle').textContent = 'Кошик';
+    body.innerHTML = `<div class="cart-empty"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.5a1.5 1.5 0 0 1-1.5 1.5H7.700a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M9 8V6.500a3 3 0 0 1 6 0V8"/></svg><p>Кошик порожній</p><span>Додайте засоби з каталогу</span></div>`;
+    foot.innerHTML = `<button class="btn btn-olive" data-act="close">До каталогу</button>`;
+    return;
+  }
+  const left = FREE_SHIP - sum;
+  const summary = `
+    <div class="row"><span>${left>0 ? 'До безкоштовної доставки ще '+fmt(left) : 'Доставка безкоштовна ✓'}</span></div>
+    <div class="ship-bar"><i style="width:${Math.min(100,sum/FREE_SHIP*100)}%"></i></div>
+    <div class="row total"><span>Разом</span><b>${fmt(sum)}</b></div>`;
+  if(state.view==='checkout'){
+    $('#drawerTitle').textContent = 'Оформлення';
+    body.innerHTML = `
+      <button class="back" data-act="back" style="margin-top:18px">← Назад до кошика</button>
+      <form class="form" id="orderForm" style="padding-bottom:20px">
+        <label>Ім'я та прізвище<input name="name" required autocomplete="name"></label>
+        <label>Телефон<input name="phone" type="tel" required placeholder="+380" autocomplete="tel"></label>
+        <label>Місто<input name="city" required autocomplete="address-level2"></label>
+        <label>Відділення Нової Пошти<input name="np" required placeholder="№ відділення або поштомату"></label>
+        <label>Оплата<select name="pay"><option>Оплата при отриманні</option><option>Переказ на картку</option></select></label>
+        <label>Коментар<textarea name="note"></textarea></label>
+      </form>`;
+    foot.innerHTML = summary + `<button class="btn btn-gold" type="submit" form="orderForm">Підтвердити замовлення</button>`;
+    return;
+  }
+  $('#drawerTitle').textContent = `Кошик (${count})`;
+  body.innerHTML = list.map(({p,q}) => `
+    <div class="item">
+      <div class="item-art" style="background:${TONES[p.tone].bg}">${art(p.shape,p.tone)}</div>
+      <div><h4>${p.name}</h4><small>${p.vol} · ${fmt(p.price)}</small><br>
+        <span class="qty"><button data-q="-1" data-id="${p.id}" aria-label="Менше">−</button><span>${q}</span><button data-q="1" data-id="${p.id}" aria-label="Більше">+</button></span>
+      </div>
+      <div class="item-right"><b>${fmt(p.price*q)}</b><button class="remove" data-rm="${p.id}">Видалити</button></div>
+    </div>`).join('');
+  foot.innerHTML = summary + `<button class="btn btn-olive" data-act="checkout">Оформити замовлення</button>`;
+}
+
+$('#drawer').addEventListener('click', e => {
+  const t = e.target;
+  if(t.dataset.q){ const id=t.dataset.id; cart[id]+= +t.dataset.q; if(cart[id]<=0) delete cart[id]; save(); renderCart(); }
+  else if(t.dataset.rm){ delete cart[t.dataset.rm]; save(); renderCart(); }
+  else if(t.dataset.act==='checkout'){ state.view='checkout'; renderCart(); }
+  else if(t.dataset.act==='back'){ state.view='cart'; renderCart(); }
+  else if(t.dataset.act==='close'){ closeCart(); location.hash='#catalog'; }
+});
+$('#drawer').addEventListener('submit', e => {
+  if(e.target.id!=='orderForm') return;
+  e.preventDefault();
+  /* TODO: надіслати замовлення на сервер / у Telegram / CRM.
+     const order = {customer:Object.fromEntries(new FormData(e.target)), items:items().map(x=>({id:x.p.id,name:x.p.name,qty:x.q,price:x.p.price})), total:total()}; */
+  cart = {}; save(); state.view='done'; renderCart();
+});
+
+function openCart(){ if(state.view==='done') state.view='cart'; renderCart(); $('#drawer').classList.add('on'); $('#overlay').classList.add('on'); $('#drawer').setAttribute('aria-hidden','false'); document.body.classList.add('lock'); }
+function closeCart(){ $('#drawer').classList.remove('on'); $('#overlay').classList.remove('on'); $('#drawer').setAttribute('aria-hidden','true'); document.body.classList.remove('lock'); }
+$('#cartBtn').onclick = openCart; $('#closeCart').onclick = closeCart; $('#overlay').onclick = closeCart;
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeCart(); });
+
+let toastT;
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),2200); }
+
+/* misc */
+$('#servicesGrid').innerHTML = SERVICES.map((s,i)=>`<div class="service reveal"><span class="num">0${i+1}</span><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('');
+$('#marquee').innerHTML = Array(2).fill(['Очищення','Зволоження','Захист','Відновлення','Сяйво','Професійний догляд','Підбір косметологом'].map(w=>w+'<i>✦</i>').join('')).join('');
+$('#year').textContent = new Date().getFullYear();
+$('#burger').onclick = () => $('#menu').classList.toggle('on');
+$('#menu').addEventListener('click', () => $('#menu').classList.remove('on'));
+$('#consultForm').addEventListener('submit', e => { e.preventDefault(); /* TODO: надіслати заявку на сервер */ e.target.reset(); toast('Дякуємо! Ми зв\'яжемося з вами.'); });
+const io = new IntersectionObserver(es => es.forEach(x => { if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+renderGrid(); renderCart();
+</script>
+</body>
+</html>
