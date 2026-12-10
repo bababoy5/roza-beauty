@@ -29,5 +29,25 @@
         '<button class="icon-btn burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="menu">' +
           '<svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>' +
       '</div>' +
-    '</div></header>');
+    '</div>' +
+    '<nav class="quick" aria-label="Розділи сайту"><div class="quick-row">' + NAV.map(function(n){ return '<a href="' + n[1] + '" data-sec="' + n[2] + '"' + (n[2] === active ? ' class="on"' : '') + '>' + n[0] + '</a>'; }).join('') + '</div></nav>' +
+    '</header>');
+
+  /* на головній підсвічуємо розділ, який зараз на екрані */
+  if(home && 'IntersectionObserver' in window){
+    document.addEventListener('DOMContentLoaded', function(){
+      var chips = document.querySelectorAll('.quick a[data-sec]');
+      var io = new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          if(!e.isIntersecting) return;
+          chips.forEach(function(c){
+            var on = c.getAttribute('data-sec') === e.target.id;
+            c.classList.toggle('on', on);
+            if(on){ var r = c.parentNode; r.scrollTo({ left: c.offsetLeft - (r.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' }); }
+          });
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      ['catalog', 'services', 'about', 'team', 'contacts'].forEach(function(id){ var s = document.getElementById(id); if(s) io.observe(s); });
+    });
+  }
 })();
