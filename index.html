@@ -194,6 +194,10 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdro
 .ac-list .ac-empty{color:var(--muted);cursor:default;font-size:13px}
 .pill{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--gold-pale);color:#8a6d2e;border-radius:6px;padding:2px 6px;margin-right:6px;vertical-align:1px}
 .form input,.form textarea,.form select{border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px;outline:none;background:#fff;text-transform:none;letter-spacing:0;color:var(--ink);width:100%}
+.form input,.form select{line-height:1.25;height:54px;padding-top:0;padding-bottom:0;-webkit-appearance:none;appearance:none}
+.form select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%236b7049' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 16px center/12px 8px;padding-right:40px}
+.form .phone input{height:52px}
+.form textarea{line-height:1.45}
 .form input:focus,.form textarea:focus,.form select:focus{border-color:var(--gold)}
 .form textarea{resize:vertical;min-height:90px}
 
@@ -467,7 +471,7 @@ footer .logo{color:#fff}
       <h3 style="font-size:34px;margin-bottom:6px">Безкоштовний підбір догляду</h3>
       <p style="color:var(--muted);font-size:14.5px;margin-bottom:8px">Залиште контакти — косметолог зв'яжеться з вами та порадить засоби.</p>
       <p class="req-note"><span class="req">*</span> — обов'язкові поля</p>
-      <div class="f" data-field="c-name"><label for="c-name">Ім'я <span class="req">*</span></label><input id="c-name" name="name" autocomplete="given-name" placeholder="Олена"><small class="msg" aria-live="polite"></small></div>
+      <div class="f" data-field="c-name"><label for="c-name">Ім'я <span class="req">*</span></label><input id="c-name" name="name" autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false" placeholder="Олена"><small class="msg" aria-live="polite"></small></div>
       <div class="f" data-field="c-phone"><label for="c-phone">Телефон <span class="req">*</span></label><div class="phone"><span>+38</span><input id="c-phone" name="phone" class="js-phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(0__) ___-__-__"></div><small class="msg" aria-live="polite"></small></div>
       <div class="f"><label for="c-msg">Що вас турбує?</label><textarea id="c-msg" name="msg" placeholder="Наприклад: сухість, пігментація, висипання…"></textarea></div>
       <button class="btn btn-olive" type="submit">Надіслати заявку</button>
@@ -812,7 +816,7 @@ function renderCheckout(body){
     <button class="back" data-act="back" style="margin-top:18px">← Назад до кошика</button>
     <form class="form" id="orderForm" novalidate style="padding-bottom:24px">
       <p class="req-note"><span class="req">*</span> — обов'язкові поля</p>
-      <div class="f" data-field="o-name"><input id="o-name" autocomplete="name" aria-label="Прізвище, ім'я, по батькові (обов'язкове поле)" placeholder="Прізвище, ім'я, по батькові *" value="${esc(ck.name)}"><small class="msg" aria-live="polite"></small></div>
+      <div class="f" data-field="o-name"><input id="o-name" autocomplete="name" autocapitalize="words" autocorrect="off" spellcheck="false"aria-label="Прізвище, ім'я, по батькові (обов'язкове поле)" placeholder="Прізвище, ім'я, по батькові *" value="${esc(ck.name)}"><small class="msg" aria-live="polite"></small></div>
       ${fld('o-phone', 'Телефон', `<div class="phone"><span>+38</span><input id="o-phone" class="js-phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(0__) ___-__-__" value="${fmtPhone(ck.phone)}" data-d="${ck.phone}"></div>`, 1)}
       ${fld('o-email', 'Email', `<input id="o-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@gmail.com" value="${esc(ck.email)}">`, 1)}
       <div class="f"><span class="flabel">Служба доставки <span class="req">*</span></span>
