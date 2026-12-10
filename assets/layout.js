@@ -7,6 +7,7 @@
     ['Каталог', H + '#catalog', 'catalog'],
     ['Послуги та ціни', 'poslugy.html', 'services'],
     ['Про нас', H + '#about', 'about'],
+    ['Майстри', H + '#team', 'team'],
     ['Контакти', H + '#contacts', 'contacts']
   ];
   window.ROZA_NAV = NAV;

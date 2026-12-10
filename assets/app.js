@@ -53,7 +53,7 @@ document.body.insertAdjacentHTML('beforeend', `
 <footer>
   <div class="wrap">
     <div class="foot">
-      <div><div class="logo">ROZA <span>BEAUTY</span></div><p style="margin-top:12px;max-width:300px">Естетична косметологія та професійна доглядова косметика. Одеса.</p></div>
+      <div><div class="logo">ROZA <span>BEAUTY</span></div><p style="margin-top:12px;max-width:300px">Естетична косметологія та професійна доглядова косметика.</p><p style="margin-top:10px"><a href="https://www.google.com/maps/search/?api=1&query=%D0%9D%D0%BE%D0%B2%D0%BE%D0%B1%D0%B5%D1%80%D0%B5%D0%B3%D0%BE%D0%B2%D0%B0%20%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F%2C%2012%D0%B0%2C%20%D0%9E%D0%B4%D0%B5%D1%81%D0%B0" target="_blank" rel="noopener">м. Одеса, вул. Новоберегова, 12а</a></p></div>
       <nav>${(window.ROZA_NAV || []).map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}<a href="https://www.instagram.com/roza.beauty.med" target="_blank" rel="noopener">Instagram</a></nav>
     </div>
     <div class="copy">© <span id="year"></span> ROZA BEAUTY. Усі права захищено.</div>
