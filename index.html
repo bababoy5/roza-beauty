@@ -706,6 +706,14 @@ const nameError = (v, full) => {
   if(v.replace(/[\s'’ʼ-]/g, '').length < 2) return "Ім'я занадто коротке";
   return '';
 };
+const fullNameError = v => {
+  v = v.trim().replace(/\s+/g, ' ');
+  if(!v) return "Вкажіть прізвище, ім'я та по батькові";
+  if(!LETTERS.test(v)) return 'Використовуйте лише літери';
+  const n = v.split(' ').filter(w => w.replace(/[-'’ʼ]/g, '').length >= 2).length;
+  if(n < 3) return n === 2 ? 'Додайте по батькові' : "Вкажіть прізвище, ім'я та по батькові";
+  return '';
+};
 const emailError = v => { v = v.trim(); if(!v) return 'Вкажіть email'; return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v) ? '' : 'Перевірте email, наприклад name@gmail.com'; };
 function focusFirstInvalid(root){
   const f = root.querySelector('.f.invalid'); if(!f) return;
@@ -785,7 +793,7 @@ const ck = {name:'', phone:'', email:'', carrier:'np', city:null, cityText:'', b
 const fld = (id, label, control, req, hint) => `<div class="f" data-field="${id}"><label for="${id}">${label}${req ? ' <span class="req">*</span>' : ''}</label>${control}<small class="msg" aria-live="polite"></small>${hint ? `<small class="hint">${hint}</small>` : ''}</div>`;
 
 const ckChecks = {
-  'o-name': () => nameError(ck.name, true),
+  'o-name': () => fullNameError(ck.name),
   'o-phone': () => phoneError(ck.phone),
   'o-email': () => emailError(ck.email),
   'o-city': () => ck.city || (ck.apiDown && ck.cityText.trim()) ? '' : (ck.cityText.trim() ? 'Оберіть місто зі списку підказок' : 'Вкажіть місто'),
@@ -804,7 +812,7 @@ function renderCheckout(body){
     <button class="back" data-act="back" style="margin-top:18px">← Назад до кошика</button>
     <form class="form" id="orderForm" novalidate style="padding-bottom:24px">
       <p class="req-note"><span class="req">*</span> — обов'язкові поля</p>
-      ${fld('o-name', "Прізвище та ім'я", `<input id="o-name" autocomplete="name" placeholder="Шевченко Олена" value="${esc(ck.name)}">`, 1)}
+      <div class="f" data-field="o-name"><input id="o-name" autocomplete="name" aria-label="Прізвище, ім'я, по батькові (обов'язкове поле)" placeholder="Прізвище, ім'я, по батькові *" value="${esc(ck.name)}"><small class="msg" aria-live="polite"></small></div>
       ${fld('o-phone', 'Телефон', `<div class="phone"><span>+38</span><input id="o-phone" class="js-phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(0__) ___-__-__" value="${fmtPhone(ck.phone)}" data-d="${ck.phone}"></div>`, 1)}
       ${fld('o-email', 'Email', `<input id="o-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@gmail.com" value="${esc(ck.email)}">`, 1)}
       <div class="f"><span class="flabel">Служба доставки <span class="req">*</span></span>
@@ -921,6 +929,9 @@ const endSwipe = () => {
   sy0 = null;
 };
 menu.addEventListener('touchend', endSwipe); menu.addEventListener('touchcancel', endSwipe);
+let menuScrollY = 0;
+new MutationObserver(() => { if(menu.classList.contains('on')) menuScrollY = scrollY; }).observe(menu, {attributes:true, attributeFilter:['class']});
+addEventListener('scroll', () => { if(menu.classList.contains('on') && Math.abs(scrollY - menuScrollY) > 12) setMenu(false); }, {passive:true});
 matchMedia('(min-width:861px)').addEventListener('change', e => { if(e.matches) setMenu(false); });
 
 /* consultation form */
