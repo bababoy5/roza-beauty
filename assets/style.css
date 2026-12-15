@@ -415,3 +415,6 @@ footer .logo span{color:var(--gold-light)}
   .svc-tabs{position:static}
 }
 @media (max-width:540px){ .quick-row{padding-inline:16px} }
+
+/* поле-пастка для ботів: людям не видно */
+.hp{position:absolute!important;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}

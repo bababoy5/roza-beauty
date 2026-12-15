@@ -195,6 +195,7 @@ window.SERVICES = [
     '</div></section>' +
     '<section class="pl-book" id="zapys"><div class="wrap contact-grid">' +
       '<div class="contact-card reveal"><h2>Запис на <em>' + e(s.name) + '</em></h2><p style="color:var(--muted);margin-top:14px">Залиште номер — адміністратор зателефонує, відповість на запитання та підбере зручний час.</p>' +
+        '<p style="margin-top:18px;font-family:var(--serif);font-size:26px"><a href="tel:+380935408737">+38 (093) 540-87-37</a></p>' +
         '<p style="margin-top:22px"><a class="btn btn-line" href="https://ig.me/m/roza.beauty.med" target="_blank" rel="noopener">Написати в Instagram</a></p></div>' +
       '<form class="form reveal" id="consultForm" data-service="' + e(s.name) + '" novalidate>' +
         '<p class="req-note"><span class="req">*</span> — обов\'язкові поля</p>' +

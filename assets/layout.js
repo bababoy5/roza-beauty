@@ -1,4 +1,6 @@
 /* Спільна шапка сайту. Підключається першим рядком у <body>, тому шапка з'являється без «мигання». */
+/* захист від «клікджекінгу»: сайт не можна вбудувати в чужу сторінку */
+if(window.top !== window.self){ try { window.top.location = window.location.href; } catch(e){ document.documentElement.style.display = 'none'; } }
 (function(){
   var page = document.body.getAttribute('data-page') || '';
   var home = page === 'home';

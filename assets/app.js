@@ -46,6 +46,31 @@ const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','
 let state = {cat:'Усі', q:'', sort:'pop', view:'cart'};
 let cart = {};
 try { cart = JSON.parse(localStorage.getItem('roza_cart') || '{}'); } catch(e){}
+/* у кошику лишаємо тільки справжні товари й розумну кількість */
+cart = Object.fromEntries(Object.entries(cart && typeof cart === 'object' ? cart : {})
+  .filter(([id, q]) => PRODUCTS.some(p => String(p.id) === id) && Number.isInteger(q) && q > 0 && q < 100));
+
+/* ---------- захист форм від ботів і спаму ----------
+   1) поле-пастка: людина його не бачить, бот заповнює;
+   2) надто швидке заповнення (менше 2 с) — це не людина;
+   3) не частіше однієї заявки на хвилину з одного браузера.
+   Справжній захист додамо на сервері, коли підключимо відправку. */
+const SPAM = { minMs: 2000, gapMs: 60000 };
+const armForm = (f, t0) => {
+  if(!f) return;
+  f.dataset.t = t0 || f.dataset.t || Date.now();
+  if(!f.querySelector('.hp')) f.insertAdjacentHTML('beforeend', '<div class="hp" aria-hidden="true"><label>Не заповнюйте це поле<input type="text" name="hp_extra" tabindex="-1" autocomplete="off"></label></div>');
+};
+function spamCheck(f, key){
+  const trap = f.querySelector('.hp input');
+  if(trap && trap.value) return 'bot';
+  if(Date.now() - (+f.dataset.t || 0) < SPAM.minMs) return 'fast';
+  let last = 0; try { last = +localStorage.getItem('roza_sent_' + key) || 0; } catch(e){}
+  if(Date.now() - last < SPAM.gapMs) return 'wait';
+  return '';
+}
+const markSent = key => { try { localStorage.setItem('roza_sent_' + key, String(Date.now())); } catch(e){} };
+const spamToast = r => toast(r === 'wait' ? 'Заявку вже надіслано. Повторити можна за хвилину.' : 'Зачекайте секунду й спробуйте ще раз.');
 const save = () => { try { localStorage.setItem('roza_cart', JSON.stringify(cart)); } catch(e){} };
 
 /* shared footer, cart drawer and toast (header comes from layout.js) */
@@ -53,7 +78,7 @@ document.body.insertAdjacentHTML('beforeend', `
 <footer>
   <div class="wrap">
     <div class="foot">
-      <div><div class="logo">ROZA <span>BEAUTY</span></div><p style="margin-top:12px;max-width:300px">Естетична косметологія та професійна доглядова косметика.</p><p style="margin-top:10px"><a href="https://www.google.com/maps/search/?api=1&query=%D0%9D%D0%BE%D0%B2%D0%BE%D0%B1%D0%B5%D1%80%D0%B5%D0%B3%D0%BE%D0%B2%D0%B0%20%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F%2C%2012%D0%B0%2C%20%D0%9E%D0%B4%D0%B5%D1%81%D0%B0" target="_blank" rel="noopener">м. Одеса, вул. Новоберегова, 12а</a></p></div>
+      <div><div class="logo">ROZA <span>BEAUTY</span></div><p style="margin-top:12px;max-width:300px">Естетична косметологія та професійна доглядова косметика.</p><p style="margin-top:10px"><a href="tel:+380935408737">+38 (093) 540-87-37</a></p><p style="margin-top:6px"><a href="https://www.google.com/maps/search/?api=1&query=%D0%9D%D0%BE%D0%B2%D0%BE%D0%B1%D0%B5%D1%80%D0%B5%D0%B3%D0%BE%D0%B2%D0%B0%20%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F%2C%2012%D0%B0%2C%20%D0%9E%D0%B4%D0%B5%D1%81%D0%B0" target="_blank" rel="noopener">м. Одеса, вул. Новоберегова, 12а</a></p></div>
       <nav>${(window.ROZA_NAV || []).map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}<a href="https://www.instagram.com/roza.beauty.med" target="_blank" rel="noopener">Instagram</a></nav>
     </div>
     <div class="copy">© <span id="year"></span> ROZA BEAUTY. Усі права захищено.</div>
@@ -344,6 +369,8 @@ function renderCheckout(body){
     </form>`;
 
   const form = $('#orderForm');
+  ck.t0 = ck.t0 || Date.now();
+  armForm(form, ck.t0);
   if(ck.tried) Object.keys(ckChecks).forEach(id => checkField(id));
 
   const bind = (id, key, check) => { const el = $('#' + id); if(!el) return;
@@ -400,15 +427,19 @@ $('#drawer').addEventListener('submit', e => {
   const ids = ['o-name','o-phone','o-email','o-city', ck.carrier === 'np' ? 'o-branch' : 'o-index'];
   ids.forEach(id => checkField(id, true));
   if(e.target.querySelector('.f.invalid')){ focusFirstInvalid(e.target); toast("Заповніть виділені поля"); return; }
+  const spam = spamCheck(e.target, 'order');
+  if(spam === 'fast' || spam === 'wait'){ spamToast(spam); return; }
+  const isBot = spam === 'bot';
   const order = {
     customer:{name:ck.name.trim().replace(/\s+/g,' '), phone:'+38' + ck.phone, email:ck.email.trim()},
     delivery:{carrier: ck.carrier === 'np' ? 'Нова Пошта' : 'Укрпошта', city: ck.city ? ck.city.full : ck.cityText.trim(), point: ck.carrier === 'np' ? (ck.branch || ck.branchText.trim()) : ck.index},
     pay:ck.pay, note:ck.note.trim(),
     items:items().map(x => ({id:x.p.id, name:x.p.name, qty:x.q, price:x.p.price})), total:total(),
   };
-  /* TODO: надіслати order у Telegram / на email / в таблицю */ void order;
+  /* TODO: надіслати order у Telegram / на email / в таблицю (бот отримує «успіх», але нічого не надсилається) */
+  if(!isBot){ void order; markSent('order'); }
   cart = {}; save();
-  Object.assign(ck, {branch:'', branchText:'', note:'', tried:false});
+  Object.assign(ck, {branch:'', branchText:'', note:'', tried:false, t0:0});
   state.view = 'done'; renderCart();
 });
 
@@ -459,11 +490,17 @@ if(cf){
     el.addEventListener('input', () => { if(el.closest('.f').classList.contains('invalid')) cfCheck(id); });
     el.addEventListener('blur', () => { if(el.value) cfCheck(id); });
   });
+  armForm(cf);
   cf.addEventListener('submit', e => {
     e.preventDefault();
     Object.keys(cfChecks).forEach(id => cfCheck(id, true));
     if(cf.querySelector('.f.invalid')){ focusFirstInvalid(cf); return; }
-    /* TODO: надіслати заявку {name, phone:'+38'+digits, msg, service: cf.dataset.service} */
+    const spam = spamCheck(cf, 'lead');
+    if(spam === 'fast' || spam === 'wait'){ spamToast(spam); return; }
+    if(spam !== 'bot'){
+      /* TODO: надіслати заявку {name, phone:'+38'+digits, msg, service: cf.dataset.service} */
+      markSent('lead');
+    }
     cf.reset(); $('#c-phone').dataset.d = '';
     toast("Дякуємо! Ми зв'яжемося з вами.");
   });
