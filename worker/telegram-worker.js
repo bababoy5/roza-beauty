@@ -73,8 +73,49 @@ function buildText(d, phone) {
   return '';
 }
 
+/* ---------- відповіді бота ----------
+   Один раз відкрийте в браузері https://АДРЕСА-WORKER/setup — після цього бот
+   на будь-яке повідомлення відповідає ID чату (його треба вписати в CHAT_ID). */
+const telegram = (env, method, body) => fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${method}`, {
+  method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+});
+
+// Підпис, за яким упізнаємо, що запит справді від Telegram
+async function hookSecret(env) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${env.BOT_TOKEN}:webhook`));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function setupBot(url, env) {
+  if (!env.BOT_TOKEN) return new Response('Спочатку додайте секрет BOT_TOKEN', { status: 500 });
+  const r = await telegram(env, 'setWebhook', {
+    url: `${url.origin}/tg`, secret_token: await hookSecret(env), allowed_updates: ['message'],
+  });
+  return new Response(r.ok ? 'Готово! Напишіть боту будь-що — він надішле ваш ID.' : 'Telegram не прийняв токен. Перевірте BOT_TOKEN.',
+    { status: r.ok ? 200 : 502, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+}
+
+async function onTelegram(req, env) {
+  if (!env.BOT_TOKEN || req.headers.get('X-Telegram-Bot-Api-Secret-Token') !== await hookSecret(env)) {
+    return new Response('Forbidden', { status: 403 });
+  }
+  const update = await req.json().catch(() => null);
+  const chat = update?.message?.chat;
+  if (chat) {
+    const linked = String(chat.id) === String(env.CHAT_ID || '').trim();
+    await telegram(env, 'sendMessage', { chat_id: chat.id, text: linked
+      ? '✅ Бот працює. Заявки з сайту ROZA BEAUTY надходитимуть сюди.'
+      : `Вітаємо! ID цього чату: ${chat.id}` });
+  }
+  return new Response('ok');
+}
+
 export default {
   async fetch(req, env) {
+    const url = new URL(req.url);
+    if (req.method === 'GET' && url.pathname === '/setup') return setupBot(url, env);
+    if (req.method === 'POST' && url.pathname === '/tg') return onTelegram(req, env);
+
     const origin = req.headers.get('Origin') || '';
     const allowed = ALLOWED_ORIGINS.includes(origin);
 
