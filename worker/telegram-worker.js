@@ -14,21 +14,37 @@
 const ALLOWED_ORIGINS = ['https://bababoy5.github.io'];
 
 const MAX_BODY = 10000;           // максимальний розмір запиту, байт
-const LIMIT = 5;                  // не більше 5 заявок…
-const WINDOW_MS = 10 * 60 * 1000; // …за 10 хвилин з однієї IP-адреси
-const hits = new Map();
-
-function tooMany(ip) {
-  const now = Date.now();
-  const list = (hits.get(ip) || []).filter(t => now - t < WINDOW_MS);
-  list.push(now);
-  hits.set(ip, list);
-  if (hits.size > 5000) hits.clear();
-  return list.length > LIMIT;
+/* Ліміти рахує Cloudflare (Settings → Bindings → Rate limiter):
+     RL_IP  — заявок за хвилину з однієї IP-адреси
+     RL_ALL — заявок за хвилину з усього сайту
+   Лічильник у пам'яті не годиться: у Cloudflare багато копій Worker, кожна рахує окремо. */
+async function tooMany(limiter, key) {
+  if (!limiter) return false;
+  try { return !(await limiter.limit({ key })).success; } catch { return false; }
 }
 
-const esc = (s, max = 500) =>
-  String(s ?? '').slice(0, max).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+// Приймаємо лише відомі поля, лише текст і лише розумної довжини
+const str = (v, max) => (typeof v === 'string' || typeof v === 'number' ? String(v) : '').trim().slice(0, max);
+const int = (v, max) => { const n = Math.round(Number(v)); return n > 0 && n <= max ? n : 0; };
+
+function cleanData(d) {
+  const phone = str(d.phone, 20);
+  if (!/^\+380\d{9}$/.test(phone)) return { error: 'phone' };
+  const name = str(d.name, 120);
+  if (!name) return { error: 'name' };
+  if (d.type === 'lead') return { data: { type: 'lead', name, phone, service: str(d.service, 120), msg: str(d.msg, 1000) } };
+  if (d.type !== 'order') return { error: 'bad_type' };
+  const items = (Array.isArray(d.items) ? d.items : []).slice(0, 50)
+    .map(i => ({ name: str(i?.name, 120), qty: int(i?.qty, 99), price: int(i?.price, 1000000) }))
+    .filter(i => i.name && i.qty && i.price);
+  if (!items.length) return { error: 'items' };
+  const o = { type: 'order', name, phone, items, total: items.reduce((s, i) => s + i.price * i.qty, 0) }; // суму рахуємо самі
+  for (const [k, max] of [['email', 120], ['carrier', 40], ['city', 200], ['point', 300], ['pay', 60], ['note', 1000]]) o[k] = str(d[k], max);
+  if (!o.city || !o.point) return { error: 'delivery' };
+  return { data: o };
+}
+
+const esc = s => String(s ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 const money = n => Number(n || 0).toLocaleString('uk-UA') + ' ₴';
 
 function corsHeaders(origin) {
@@ -41,46 +57,48 @@ function corsHeaders(origin) {
   };
 }
 
-function buildText(d, phone) {
+function buildText(d) {
   if (d.type === 'lead') {
     return [
       '🌿 <b>Нова заявка з сайту</b>',
-      d.service ? `Послуга: ${esc(d.service, 120)}` : '',
-      `Ім'я: ${esc(d.name, 80)}`,
-      `Телефон: ${phone}`,
-      d.msg ? `Коментар: ${esc(d.msg, 1000)}` : '',
+      d.service ? `Послуга: ${esc(d.service)}` : '',
+      `Ім'я: ${esc(d.name)}`,
+      `Телефон: ${d.phone}`,
+      d.msg ? `Коментар: ${esc(d.msg)}` : '',
     ].filter(Boolean).join('\n');
   }
-  if (d.type === 'order') {
-    const items = (Array.isArray(d.items) ? d.items : []).slice(0, 50)
-      .map(i => `• ${esc(i.name, 120)} × ${Number(i.qty) || 0} — ${money((Number(i.price) || 0) * (Number(i.qty) || 0))}`);
-    if (!items.length) return '';
-    return [
-      '🛍 <b>Нове замовлення</b>',
-      '',
-      `ПІБ: ${esc(d.name, 120)}`,
-      `Телефон: ${phone}`,
-      d.email ? `Email: ${esc(d.email, 120)}` : '',
-      '',
-      `Доставка: ${esc(d.carrier, 40)}`,
-      `Місто: ${esc(d.city, 200)}`,
-      `Відділення / індекс: ${esc(d.point, 200)}`,
-      `Оплата: ${esc(d.pay, 60)}`,
-      d.note ? `Коментар: ${esc(d.note, 1000)}` : '',
-      '',
-      ...items,
-      `<b>Разом: ${money(d.total)}</b>`,
-    ].filter((x, i, a) => x !== '' || a[i - 1] !== '').join('\n');
+  // Telegram приймає до 4096 символів: дуже довгий список скорочуємо, повний буде в таблиці
+  const lines = [];
+  let size = 0;
+  for (const i of d.items) {
+    const line = `• ${esc(i.name)} × ${i.qty} — ${money(i.price * i.qty)}`;
+    if (size + line.length > 1800) { lines.push(`…і ще позицій: ${d.items.length - lines.length}`); break; }
+    lines.push(line); size += line.length;
   }
-  return '';
+  return [
+    '🛍 <b>Нове замовлення</b>',
+    '',
+    `ПІБ: ${esc(d.name)}`,
+    `Телефон: ${d.phone}`,
+    d.email ? `Email: ${esc(d.email)}` : '',
+    '',
+    `Доставка: ${esc(d.carrier)}`,
+    `Місто: ${esc(d.city)}`,
+    `Відділення / індекс: ${esc(d.point)}`,
+    `Оплата: ${esc(d.pay)}`,
+    d.note ? `Коментар: ${esc(d.note)}` : '',
+    '',
+    ...lines,
+    `<b>Разом: ${money(d.total)}</b>`,
+  ].filter((x, i, a) => x !== '' || a[i - 1] !== '').join('\n');
 }
 
 // Додає рядок у Google Таблицю. Повертає true, якщо записано
-async function addToSheet(env, d, phone) {
+async function addToSheet(env, d) {
   try {
     const r = await fetch(env.SHEET_URL, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...d, phone }), signal: AbortSignal.timeout(8000),
+      body: JSON.stringify(d), signal: AbortSignal.timeout(8000),
     });
     return r.ok && (await r.json()).ok === true;
   } catch { return false; }
@@ -88,9 +106,11 @@ async function addToSheet(env, d, phone) {
 
 /* ---------- відповіді бота ----------
    Один раз відкрийте в браузері https://АДРЕСА-WORKER/setup — після цього бот
-   на будь-яке повідомлення відповідає ID чату (його треба вписати в CHAT_ID). */
+   на будь-яке повідомлення відповідає ID чату (його треба вписати в CHAT_ID).
+   Коли CHAT_ID вписано, /setup вимикається. */
 const telegram = (env, method, body) => fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${method}`, {
   method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+  signal: AbortSignal.timeout(6000),
 });
 
 // Підпис, за яким упізнаємо, що запит справді від Telegram
@@ -100,6 +120,7 @@ async function hookSecret(env) {
 }
 
 async function setupBot(url, env) {
+  if (env.CHAT_ID) return new Response('Forbidden', { status: 403 }); // уже налаштовано
   if (!env.BOT_TOKEN) return new Response('Спочатку додайте секрет BOT_TOKEN', { status: 500 });
   const r = await telegram(env, 'setWebhook', {
     url: `${url.origin}/tg`, secret_token: await hookSecret(env), allowed_updates: ['message'],
@@ -142,7 +163,7 @@ export default {
     });
 
     if (!env.BOT_TOKEN || !env.CHAT_ID) return reply(500, { ok: false, error: 'not_configured' });
-    if (tooMany(req.headers.get('CF-Connecting-IP') || 'unknown')) return reply(429, { ok: false, error: 'too_many' });
+    if (await tooMany(env.RL_IP, req.headers.get('CF-Connecting-IP') || 'unknown')) return reply(429, { ok: false, error: 'too_many' });
 
     const raw = await req.text();
     if (raw.length > MAX_BODY) return reply(413, { ok: false, error: 'too_big' });
@@ -152,14 +173,13 @@ export default {
 
     if (d.hp) return reply(200, { ok: true }); // поле-пастка заповнене — це бот, мовчки ігноруємо
 
-    const phone = String(d.phone || '');
-    if (!/^\+380\d{9}$/.test(phone)) return reply(400, { ok: false, error: 'phone' });
-
-    const text = buildText(d, phone);
-    if (!text) return reply(400, { ok: false, error: 'bad_type' });
+    const { data, error } = cleanData(d);
+    if (error) return reply(400, { ok: false, error });
+    if (await tooMany(env.RL_ALL, 'all')) return reply(429, { ok: false, error: 'too_many' });
+    const text = buildText(data);
 
     // Таблиця — додатковий журнал: якщо вона недоступна, заявка все одно прийде в Telegram
-    const saved = env.SHEET_URL ? await addToSheet(env, d, phone) : null;
+    const saved = env.SHEET_URL ? await addToSheet(env, data) : null;
     const note = saved === false ? '\n\n⚠️ У таблицю не записалося — додайте вручну.' : '';
     const sent = await telegram(env, 'sendMessage', {
       chat_id: env.CHAT_ID, text: text + note, parse_mode: 'HTML', disable_web_page_preview: true,

@@ -54,7 +54,7 @@ cart = Object.fromEntries(Object.entries(cart && typeof cart === 'object' ? cart
    1) поле-пастка: людина його не бачить, бот заповнює;
    2) надто швидке заповнення (менше 2 с) — це не людина;
    3) не частіше однієї заявки на хвилину з одного браузера.
-   Справжній захист додамо на сервері, коли підключимо відправку. */
+   Основний захист — на сервері (worker/telegram-worker.js). */
 const SPAM = { minMs: 2000, gapMs: 60000 };
 const armForm = (f, t0) => {
   if(!f) return;
@@ -159,7 +159,7 @@ function renderGrid(){
 if(hasCatalog) $('#grid').addEventListener('click', e => {
   const b = e.target.closest('[data-add]'); if(!b) return;
   const id = +b.dataset.add;
-  cart[id] = (cart[id]||0) + 1; save(); renderCart();
+  cart[id] = Math.min(99, (cart[id]||0) + 1); save(); renderCart();
   b.textContent = 'Додано ✓'; b.classList.add('done');
   setTimeout(()=>{ b.textContent='У кошик'; b.classList.remove('done'); }, 1200);
   toast('Додано до кошика: ' + PRODUCTS.find(p=>p.id===id).name);
@@ -211,7 +211,7 @@ function renderCart(){
 
 $('#drawer').addEventListener('click', e => {
   const t = e.target;
-  if(t.dataset.q){ const id=t.dataset.id; cart[id]+= +t.dataset.q; if(cart[id]<=0) delete cart[id]; save(); renderCart(); }
+  if(t.dataset.q){ const id=t.dataset.id; cart[id] = Math.min(99, cart[id] + +t.dataset.q); if(cart[id]<=0) delete cart[id]; save(); renderCart(); }
   else if(t.dataset.rm){ delete cart[t.dataset.rm]; save(); renderCart(); }
   else if(t.dataset.act==='checkout'){ state.view='checkout'; renderCart(); }
   else if(t.dataset.act==='back'){ state.view='cart'; renderCart(); }
@@ -378,7 +378,7 @@ function renderCheckout(body){
     <button class="back" data-act="back" style="margin-top:18px">← Назад до кошика</button>
     <form class="form" id="orderForm" novalidate style="padding-bottom:24px">
       <p class="req-note"><span class="req">*</span> — обов'язкові поля</p>
-      <div class="f" data-field="o-name"><input id="o-name" autocomplete="name" autocapitalize="words" autocorrect="off" spellcheck="false"aria-label="Прізвище, ім'я, по батькові (обов'язкове поле)" placeholder="Прізвище, ім'я, по батькові *" value="${esc(ck.name)}"><small class="msg" aria-live="polite"></small></div>
+      <div class="f" data-field="o-name"><input id="o-name" autocomplete="name" autocapitalize="words" autocorrect="off" spellcheck="false" aria-label="Прізвище, ім'я, по батькові (обов'язкове поле)" placeholder="Прізвище, ім'я, по батькові *" value="${esc(ck.name)}"><small class="msg" aria-live="polite"></small></div>
       ${fld('o-phone', 'Телефон', `<div class="phone"><span>+38</span><input id="o-phone" class="js-phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(0__) ___-__-__" value="${fmtPhone(ck.phone)}" data-d="${ck.phone}"></div>`, 1)}
       ${fld('o-email', 'Email', `<input id="o-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@gmail.com" value="${esc(ck.email)}">`, 1)}
       <div class="f"><span class="flabel">Служба доставки <span class="req">*</span></span>
