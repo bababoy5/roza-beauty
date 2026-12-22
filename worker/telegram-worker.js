@@ -6,6 +6,8 @@
    в Cloudflare: Worker → Settings → Variables and Secrets:
      BOT_TOKEN — токен від @BotFather   (тип Secret)
      CHAT_ID   — кому надсилати          (тип Secret)
+     SHEET_URL — адреса Google Таблиці …/exec (тип Secret, необов'язково;
+                 скрипт таблиці — у google-sheet.gs)
    ===================================================================== */
 
 // З яких сайтів дозволено надсилати заявки
@@ -71,6 +73,17 @@ function buildText(d, phone) {
     ].filter((x, i, a) => x !== '' || a[i - 1] !== '').join('\n');
   }
   return '';
+}
+
+// Додає рядок у Google Таблицю. Повертає true, якщо записано
+async function addToSheet(env, d, phone) {
+  try {
+    const r = await fetch(env.SHEET_URL, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...d, phone }), signal: AbortSignal.timeout(8000),
+    });
+    return r.ok && (await r.json()).ok === true;
+  } catch { return false; }
 }
 
 /* ---------- відповіді бота ----------
@@ -145,11 +158,13 @@ export default {
     const text = buildText(d, phone);
     if (!text) return reply(400, { ok: false, error: 'bad_type' });
 
-    const tg = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/sendMessage`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: env.CHAT_ID, text, parse_mode: 'HTML', disable_web_page_preview: true }),
-    });
-    return reply(tg.ok ? 200 : 502, { ok: tg.ok });
+    // Таблиця — додатковий журнал: якщо вона недоступна, заявка все одно прийде в Telegram
+    const saved = env.SHEET_URL ? await addToSheet(env, d, phone) : null;
+    const note = saved === false ? '\n\n⚠️ У таблицю не записалося — додайте вручну.' : '';
+    const sent = await telegram(env, 'sendMessage', {
+      chat_id: env.CHAT_ID, text: text + note, parse_mode: 'HTML', disable_web_page_preview: true,
+    }).then(r => r.ok, () => false);
+    const ok = sent || saved === true;
+    return reply(ok ? 200 : 502, { ok });
   },
 };
