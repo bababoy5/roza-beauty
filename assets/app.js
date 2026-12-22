@@ -71,6 +71,31 @@ function spamCheck(f, key){
 }
 const markSent = key => { try { localStorage.setItem('roza_sent_' + key, String(Date.now())); } catch(e){} };
 const spamToast = r => toast(r === 'wait' ? 'Заявку вже надіслано. Повторити можна за хвилину.' : 'Зачекайте секунду й спробуйте ще раз.');
+
+/* ---------- відправка заявок у Telegram (через Cloudflare Worker, код — у worker/) ---------- */
+const API_URL = 'https://roza-orders.dan11091108.workers.dev/';
+async function sendToSalon(data){
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 15000);
+  try {
+    const r = await fetch(API_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data), signal:stop.signal});
+    return r.ok && (await r.json()).ok === true;
+  } catch(e){ return false; }
+  finally { clearTimeout(timer); }
+}
+/* блокує кнопку на час відправки; якщо не вийшло — показує помилку, введене лишається у формі */
+async function submitForm(form, btn, data){
+  if(form.dataset.busy) return false;
+  form.dataset.busy = '1'; btn.disabled = true;
+  const label = btn.textContent; btn.textContent = 'Надсилаємо…';
+  form.querySelector('.send-err')?.remove();
+  const ok = await sendToSalon(data);
+  delete form.dataset.busy; btn.disabled = false; btn.textContent = label;
+  if(!ok){
+    form.insertAdjacentHTML('beforeend', '<p class="send-err" role="alert">Не вдалося надіслати. Спробуйте ще раз або зателефонуйте: <a href="tel:+380935408737">+38 (093) 540-87-37</a></p>');
+    form.querySelector('.send-err').scrollIntoView({block:'nearest', behavior:'smooth'});
+  }
+  return ok;
+}
 const save = () => { try { localStorage.setItem('roza_cart', JSON.stringify(cart)); } catch(e){} };
 
 /* shared footer, cart drawer and toast (header comes from layout.js) */
@@ -420,7 +445,7 @@ function renderCheckout(body){
   }
 }
 
-$('#drawer').addEventListener('submit', e => {
+$('#drawer').addEventListener('submit', async e => {
   if(e.target.id !== 'orderForm') return;
   e.preventDefault();
   ck.tried = true;
@@ -431,13 +456,16 @@ $('#drawer').addEventListener('submit', e => {
   if(spam === 'fast' || spam === 'wait'){ spamToast(spam); return; }
   const isBot = spam === 'bot';
   const order = {
-    customer:{name:ck.name.trim().replace(/\s+/g,' '), phone:'+38' + ck.phone, email:ck.email.trim()},
-    delivery:{carrier: ck.carrier === 'np' ? 'Нова Пошта' : 'Укрпошта', city: ck.city ? ck.city.full : ck.cityText.trim(), point: ck.carrier === 'np' ? (ck.branch || ck.branchText.trim()) : ck.index},
-    pay:ck.pay, note:ck.note.trim(),
-    items:items().map(x => ({id:x.p.id, name:x.p.name, qty:x.q, price:x.p.price})), total:total(),
+    type:'order', name:ck.name.trim().replace(/\s+/g,' '), phone:'+38' + ck.phone, email:ck.email.trim(),
+    carrier: ck.carrier === 'np' ? 'Нова Пошта' : 'Укрпошта', city: ck.city ? ck.city.full : ck.cityText.trim(),
+    point: ck.carrier === 'np' ? (ck.branch || ck.branchText.trim()) : ck.index, pay:ck.pay, note:ck.note.trim(),
+    items:items().map(x => ({name:x.p.name, qty:x.q, price:x.p.price})), total:total(),
   };
-  /* TODO: надіслати order у Telegram / на email / в таблицю (бот отримує «успіх», але нічого не надсилається) */
-  if(!isBot){ void order; markSent('order'); }
+  /* бот бачить «успіх», але нічого не надсилається */
+  if(!isBot){
+    if(!await submitForm(e.target, $('#drawerFoot [type=submit]'), order)) return;
+    markSent('order');
+  }
   cart = {}; save();
   Object.assign(ck, {branch:'', branchText:'', note:'', tried:false, t0:0});
   state.view = 'done'; renderCart();
@@ -491,14 +519,15 @@ if(cf){
     el.addEventListener('blur', () => { if(el.value) cfCheck(id); });
   });
   armForm(cf);
-  cf.addEventListener('submit', e => {
+  cf.addEventListener('submit', async e => {
     e.preventDefault();
     Object.keys(cfChecks).forEach(id => cfCheck(id, true));
     if(cf.querySelector('.f.invalid')){ focusFirstInvalid(cf); return; }
     const spam = spamCheck(cf, 'lead');
     if(spam === 'fast' || spam === 'wait'){ spamToast(spam); return; }
     if(spam !== 'bot'){
-      /* TODO: надіслати заявку {name, phone:'+38'+digits, msg, service: cf.dataset.service} */
+      const lead = {type:'lead', name:$('#c-name').value.trim(), phone:'+38' + $('#c-phone').dataset.d, msg:$('#c-msg').value.trim(), service:cf.dataset.service || ''};
+      if(!await submitForm(cf, cf.querySelector('[type=submit]'), lead)) return;
       markSent('lead');
     }
     cf.reset(); $('#c-phone').dataset.d = '';
