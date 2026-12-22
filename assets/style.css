@@ -446,3 +446,14 @@ footer .logo span{color:var(--gold-light)}
   .hero-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
   .hero-facts span{display:block;margin-top:6px;line-height:1.4}
 }
+
+/* оливкова смуга на телефоні та планшеті: рівна сітка замість рядків різної довжини */
+@media (max-width:860px){
+  .marquee div{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 12px;max-width:620px;margin-inline:auto}
+  .marquee span{justify-content:center;text-align:center}
+  .marquee span+span::before{display:none}
+}
+@media (max-width:540px){
+  .marquee div{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 8px;padding-inline:16px}
+  .marquee span{font-size:min(20px,4.7vw);letter-spacing:.02em}
+}
