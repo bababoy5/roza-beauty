@@ -421,3 +421,18 @@ footer .logo span{color:var(--gold-light)}
 .send-err{padding:12px 16px;border-radius:14px;background:#fdf1ee;color:#a63d24;font-size:14px}
 .send-err a{font-weight:700;white-space:nowrap}
 .btn:disabled{opacity:.6;cursor:wait}
+
+/* згода біля кнопок і сторінка про персональні дані */
+.agree{font-size:12px;line-height:1.5;color:var(--muted);text-align:center}
+.agree a{text-decoration:underline;text-underline-offset:2px}
+.drawer-foot .agree{margin-top:10px}
+.legal{background:var(--cream);padding-top:clamp(36px,5vw,64px)}
+.legal-text{max-width:820px}
+.legal-text h2{font-size:clamp(25px,3vw,33px);margin:34px 0 10px}
+.legal-text h2:first-child{margin-top:0}
+.legal-text p,.legal-text li{font-size:15.5px;line-height:1.7}
+.legal-text ul{padding-left:20px;list-style:disc;display:grid;gap:6px}
+.legal-text p+p,.legal-text ul+p{margin-top:10px}
+.legal-text a{text-decoration:underline;text-underline-offset:3px}
+.legal-text .legal-date{margin-top:34px;font-size:13px;color:var(--muted)}
+.legal-text a[href^="tel"]{white-space:nowrap}

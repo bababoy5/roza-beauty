@@ -8,6 +8,7 @@
 
 - `index.html` — головна: каталог, послуги, про нас, контакти.
 - `poslugy.html` — усі послуги та ціни.
+- `personalni-dani.html` — які дані збираємо та згода на їх обробку.
 - `ultraformer.html`, `ipl.html`, `kontur.html` … — окрема сторінка з прайсом для кожної послуги.
 - `assets/style.css` — оформлення всього сайту.
 - `assets/layout.js` — спільна шапка й меню.

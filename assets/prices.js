@@ -203,6 +203,7 @@ window.SERVICES = [
         '<div class="f" data-field="c-phone"><label for="c-phone">Телефон <span class="req">*</span></label><div class="phone"><span>+38</span><input id="c-phone" name="phone" class="js-phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(0__) ___-__-__"></div><small class="msg" aria-live="polite"></small></div>' +
         '<div class="f"><label for="c-msg">Коментар</label><textarea id="c-msg" name="msg" placeholder="Зона, бажана дата або запитання"></textarea></div>' +
         '<button class="btn btn-olive" type="submit">Записатися</button>' +
+        '<p class="agree">Надсилаючи заявку, ви погоджуєтеся на <a href="personalni-dani.html" target="_blank">обробку персональних даних</a></p>' +
       '</form>' +
     '</div></section>' +
     '<nav class="pl-pager wrap" aria-label="Інші послуги"><a href="' + url(prev) + '"><small>← Попередня</small>' + e(prev.name) + '</a><a href="' + url(next) + '" class="nx"><small>Наступна →</small>' + e(next.name) + '</a></nav>';
