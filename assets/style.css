@@ -436,3 +436,13 @@ footer .logo span{color:var(--gold-light)}
 .legal-text a{text-decoration:underline;text-underline-offset:3px}
 .legal-text .legal-date{margin-top:34px;font-size:13px;color:var(--muted)}
 .legal-text a[href^="tel"]{white-space:nowrap}
+
+/* перший екран на телефоні: усе по центру, рядки однакової довжини */
+.hero-facts b{font-variant-numeric:lining-nums}
+@media (max-width:540px){
+  .hero-grid>div:first-child{text-align:center}
+  .hero h1,.hero p{text-wrap:balance}
+  .hero p{margin-inline:auto;font-size:16.5px}
+  .hero-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .hero-facts span{display:block;margin-top:6px;line-height:1.4}
+}
